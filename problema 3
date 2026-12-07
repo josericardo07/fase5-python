@@ -1,0 +1,35 @@
+# Nombre del estudiante: Jose Ricardo Brohero Figueroa
+# Grupo: 850
+# Programa: Ingenieria Multimedia
+# Codigo Fuente: Autoria propia
+
+# Matriz de inventario
+# [Codigo, Nombre, Stock actual, Stock minimo requerido]
+
+inventario = [
+    [1, "Cuadernos", 10, 20],
+    [2, "Lapiceros", 30, 15],
+    [3, "Borradores", 5, 12],
+    [4, "Reglas", 8, 15],
+    [5, "Colores", 25, 25]
+]
+
+def calcular_reabastecimiento(inventario):
+    for articulo in inventario:
+        nombre = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+
+        if stock_actual < stock_minimo:
+            cantidad_pedir = stock_minimo - stock_actual
+        else:
+            cantidad_pedir = 0
+
+        print(nombre, "- Cantidad a pedir:", cantidad_pedir)
+
+
+print("LISTA DE REABASTECIMIENTO")
+print("-------------------------")
+
+# Llamar a la funcion
+calcular_reabastecimiento(inventario)
